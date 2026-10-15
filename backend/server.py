@@ -35,6 +35,7 @@ async def on_startup():
     await db.user_sessions.create_index("expires_at", expireAfterSeconds=0)
     await db.user_sessions.create_index("session_token")
     await db.users.create_index("email", unique=True)
+    await db.settings.create_index("user_id", unique=True)
     await db.subjects.create_index([("user_id", 1), ("id", 1)], unique=True)
     await db.subject_weeks.create_index([("user_id", 1), ("subject_id", 1), ("week_start", 1)], unique=True)
     await db.events.create_index([("user_id", 1), ("id", 1)], unique=True)

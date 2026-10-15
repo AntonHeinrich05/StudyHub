@@ -1,0 +1,31 @@
+{
+  "summary": "First test run of Uniplaner (German OVGU PWA). Backend: 22/22 pytest tests pass covering auth (register/login/session/logout, wrong-password 401, duplicate 400, google_client_id null), settings (defaults 3 links + 4 cats + first_week_number 0 + auto_rollover true, PUT updates persist), subjects (percent & count create, patch, list, week defaults with lectures_done length == lectures_per_week, per-week isolation of exercise_value/notes/tasks, delete cascades subject_weeks/events), events (weekly/biweekly/once in /range, biweekly only every other week, >120 days returns 400, override status cancelled/online/changed with time+room+mode merge, DELETE override resets), todos (rollover of undone past->today with rolled_from set while done todos stay, auto_rollover=false respected, inbox<->scheduled via clear_date, dailies via /toggle-daily add/remove completions, reminder_at update, delete, 404 after delete), planner (PUT create+update, empty text deletes, GET range), push (/config returns public_key, /subscribe stores sub, /test returns {sent: N} without crashing on fake endpoints). Frontend tested mobile 390x844 + desktop 1920x800: login -> today-page, tab bar (today/uni/calendar/todos/planner) all navigate, Uni add subject creates row, Todos sheet create with priority-high + save adds toggle, calendar event-add creates occ-{id}-{date} blocks, occurrence-sheet buttons present (cancel/online/reset/edit-series), occ-cancel marks occurrence with 'cancelled' class (strikethrough rendered), planner-label -> planner-input appears + Enter saves, Settings has theme-light (switches html class to 'light'), category-add, link-add, rollover-toggle, logout-button, semester-start-input. No console errors observed.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "TodoSheet / EventSheet", "issue": "Priority buttons and some controls below the fold inside Drawer require scroll_into_view before click on mobile 390x844 (not a user bug, just automation note).", "selector": "[data-testid=todo-priority-high]", "priority": "LOW"},
+      {"component": "WeekGrid occ button", "issue": "Inner <p> element intercepts pointer events for data-testid=occ-* — Playwright normal click retries fail, needs force=True. Users click fine (bubbles up), but consider adding pointer-events:none to inner <p> so clicks always reach the button.", "selector": "[data-testid^='occ-']", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/backend_test.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "(Optional/low) Add CSS `pointer-events:none` to inner <p> inside WeekGrid occ buttons to simplify automated clicks.",
+    "(Optional/low) Ensure vaul Drawer scrolls to focused control on mobile when sheet content exceeds viewport."
+  ],
+  "critical_code_review_comments": [
+    "server.py uses deprecated @app.on_event('startup'/'shutdown'); migrate to lifespan context (FastAPI >=0.100).",
+    "push.reminder_loop launches at startup without stop handle; fine for container but should be cancellable on shutdown.",
+    "events update_event computes `merged` but never uses it beyond anchor_date case — dead variable (minor).",
+    "load_settings in settings.py has a possible race where two concurrent GETs could both insert default; add upsert or unique index on user_id."
+  ],
+  "updated_files": ["/app/backend/tests/backend_test.py"],
+  "success_rate": {"backend": "100% (22/22)", "frontend": "100% of flows exercised"},
+  "test_credentials": "Seed user test@uniplaner.de / test1234 (left intact). Fresh TEST_<rand>@uniplaner.de created per session for destructive tests.",
+  "seed_data_creation": "TEST_ prefixed subjects/events/todos were cleaned up after UI run via /tmp/cleanup.py.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend regression suite at /app/backend/tests/backend_test.py uses REACT_APP_BACKEND_URL env (defaults to preview URL). It auto-creates a fresh TEST_ user per session so it is idempotent. UI note: occ-* buttons need force=True clicks due to inner <p> intercepting. Drawer (vaul) priority buttons are below fold on 390x844 — scroll into view before clicking. Settings page uses /settings route.",
+  "rca of the issue": "No functional issues found. Minor automation friction only."
+}

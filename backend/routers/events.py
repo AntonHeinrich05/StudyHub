@@ -35,9 +35,9 @@ async def create_event(data: EventCreate, user: User = Depends(get_current_user)
 async def update_event(event_id: str, data: EventUpdate, user: User = Depends(get_current_user)):
     current = await get_event_or_404(user.user_id, event_id)
     updates = data.model_dump(exclude_unset=True)
-    merged = {**current, **updates}
-    if merged["recurrence"] != "once" and "anchor_date" in updates:
-        updates["weekday"] = date.fromisoformat(updates["anchor_date"]).weekday()
+    if merged_recurrence := {**current, **updates}["recurrence"]:
+        if merged_recurrence != "once" and "anchor_date" in updates:
+            updates["weekday"] = date.fromisoformat(updates["anchor_date"]).weekday()
     if updates:
         await db.events.update_one({"user_id": user.user_id, "id": event_id}, {"$set": updates})
     return await get_event_or_404(user.user_id, event_id)

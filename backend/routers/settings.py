@@ -24,8 +24,9 @@ async def load_settings(user_id: str) -> Settings:
     if doc:
         return Settings(**doc)
     settings = Settings(quick_links=DEFAULT_LINKS, categories=DEFAULT_CATEGORIES)
-    await db.settings.insert_one({"user_id": user_id, **settings.model_dump()})
-    return settings
+    await db.settings.update_one({"user_id": user_id}, {"$setOnInsert": {"user_id": user_id, **settings.model_dump()}}, upsert=True)
+    doc = await db.settings.find_one({"user_id": user_id}, {"_id": 0})
+    return Settings(**doc)
 
 
 @router.get("", response_model=Settings)

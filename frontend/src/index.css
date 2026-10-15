@@ -144,6 +144,7 @@ input[type="range"] { accent-color: var(--c-tint); }
 .cal-hour { height: var(--hour-h); border-top: 1px solid var(--c-line); }
 .cal-event { position: absolute; left: 2px; right: 2px; border-radius: 10px; padding: 4px 6px; overflow: hidden; font-size: 12px; line-height: 1.25; cursor: pointer; border-left: 3px solid var(--ev-color); background: color-mix(in srgb, var(--ev-color) 22%, var(--c-surface)); transition: transform 0.15s ease; }
 .cal-event:active { transform: scale(0.98); }
+.cal-event > * { pointer-events: none; }
 .cal-event.cancelled { opacity: 0.45; text-decoration: line-through; }
 .cal-now { position: absolute; left: 0; right: 0; height: 2px; background: #ff453a; z-index: 5; pointer-events: none; }
 .cal-now::before { content: ""; position: absolute; left: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: #ff453a; }
