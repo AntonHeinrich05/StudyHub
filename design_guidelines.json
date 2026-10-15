@@ -1,0 +1,174 @@
+{
+  "project_name": "Uniplaner App (OVGU Magdeburg)",
+  "app_type": "mobile_web_app",
+  "archetype": "THE PERFORMANCE PRO / APPLE-NOTES HYBRID",
+  "theme_strategy": {
+    "default_mode": "dark",
+    "toggle_supported": true,
+    "dark_canvas": "#000000",
+    "dark_surface": "#1C1C1E",
+    "dark_surface_secondary": "#2C2C2E",
+    "dark_border": "#3A3A3C",
+    "light_canvas": "#F2F2F7",
+    "light_surface": "#FFFFFF",
+    "light_surface_secondary": "#E5E5EA",
+    "light_border": "#D1D1D6"
+  },
+  "typography": {
+    "display_font": "Manrope, -apple-system, BlinkMacSystemFont, sans-serif",
+    "body_font": "Figtree, -apple-system, BlinkMacSystemFont, sans-serif",
+    "mono_font": "JetBrains Mono, monospace",
+    "hierarchy": {
+      "h1": "text-2xl sm:text-3xl font-extrabold tracking-tight",
+      "h2": "text-xl sm:text-2xl font-bold tracking-tight",
+      "h3": "text-lg font-semibold tracking-snug",
+      "h4": "text-base font-semibold",
+      "body": "text-sm sm:text-base leading-relaxed font-normal",
+      "caption": "text-xs font-medium tracking-wide text-muted-foreground",
+      "badge": "text-[11px] font-semibold uppercase tracking-wider"
+    }
+  },
+  "colors": {
+    "brand_primary": {
+      "light": "#007AFF",
+      "dark": "#0A84FF"
+    },
+    "priorities": {
+      "green_neutral": "#34C759",
+      "yellow_medium": "#FFCC00",
+      "red_important": "#FF3B30"
+    },
+    "subjects_palette": [
+      "#30D158",
+      "#0A84FF",
+      "#BF5AF2",
+      "#FF9F0A",
+      "#FF453A",
+      "#64D2FF",
+      "#FFD60A"
+    ],
+    "neutral_shades_dark": {
+      "bg": "#000000",
+      "card": "#1C1C1E",
+      "muted_card": "#2C2C2E",
+      "border": "#3A3A3C",
+      "text_main": "#F2F2F7",
+      "text_subtle": "#8E8E93"
+    },
+    "neutral_shades_light": {
+      "bg": "#F2F2F7",
+      "card": "#FFFFFF",
+      "muted_card": "#E5E5EA",
+      "border": "#D1D1D6",
+      "text_main": "#1C1C1E",
+      "text_subtle": "#8E8E93"
+    }
+  },
+  "visual_enhancers": {
+    "border_radius": "rounded-2xl",
+    "card_style": "border border-border/40 backdrop-blur-md shadow-sm rounded-2xl p-4 sm:p-5 transition-all duration-200",
+    "bottom_nav": "fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md bg-card/85 backdrop-blur-xl border border-border/50 rounded-full px-4 py-2 shadow-2xl flex items-center justify-around",
+    "glassmorphism": "backdrop-blur-xl bg-card/75 border border-border/40",
+    "interactive_hover": "hover:scale-[1.01] active:scale-[0.98] transition-transform duration-150"
+  },
+  "key_components_structure": [
+    {
+      "name": "FloatingBottomNav",
+      "file_path": "frontend/src/components/FloatingBottomNav.js",
+      "description": "iOS floating pill tab bar with icons for Heute, Vorlesungen, To-Dos, Stundenplan, Planner, and Settings"
+    },
+    {
+      "name": "HeuteDashboard",
+      "file_path": "frontend/src/components/HeuteDashboard.js",
+      "description": "Overview dashboard showing today's lectures, quick links (OVGU webmail, e-learning), today/tomorrow tasks, and daily household routines"
+    },
+    {
+      "name": "WeeklySubjectTable",
+      "file_path": "frontend/src/components/WeeklySubjectTable.js",
+      "description": "Grid/Table of all subjects (Fächer) displaying exercise progress %, lecture rework checkboxes (V1, V2, V3...), checklist tasks, notes, and week selector"
+    },
+    {
+      "name": "CalendarWeekView",
+      "file_path": "frontend/src/components/CalendarWeekView.js",
+      "description": "Time-grid weekly calendar for recurring lectures with per-date status overrides ('Fällt aus', 'Online', location)"
+    },
+    {
+      "name": "TodoDayPager",
+      "file_path": "frontend/src/components/TodoDayPager.js",
+      "description": "Swipeable day pager for tasks (past left, future right), Sammelstelle/Inbox, priority badges (Green/Yellow/Red), category tags, daily routines, auto-rollover mechanism"
+    },
+    {
+      "name": "PlannerWheelList",
+      "file_path": "frontend/src/components/PlannerWheelList.js",
+      "description": "Apple wheel-style vertical scroll list for upcoming days with inline editable custom labels (e.g., 'Küche bauen', 'OBI & IKEA')"
+    },
+    {
+      "name": "SubjectManagementModal",
+      "file_path": "frontend/src/components/SubjectManagementModal.js",
+      "description": "Modal or drawer to create, edit, or delete subjects, set subject color code, e-learning portal URL, and professor details"
+    },
+    {
+      "name": "ScheduleTaskSheet",
+      "file_path": "frontend/src/components/ScheduleTaskSheet.js",
+      "description": "Shadcn Sheet/Drawer to schedule unscheduled inbox tasks with date, start time, end time, priority, and category"
+    },
+    {
+      "name": "SettingsView",
+      "file_path": "frontend/src/components/SettingsView.js",
+      "description": "Settings view for semester start date, custom quick links management, task categories, theme toggle (Dark/Light), and PWA/notification preferences"
+    }
+  ],
+  "grids_and_layouts": {
+    "mobile_container": "w-full max-w-2xl mx-auto px-3 sm:px-6 pt-4 pb-28 min-h-screen",
+    "dashboard_grid": "grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6",
+    "subject_table_grid": "overflow-x-auto rounded-2xl border border-border/40 bg-card/60 backdrop-blur-lg"
+  },
+  "motion": {
+    "page_transition": "framer-motion opacity and scale animation (duration: 0.2s)",
+    "swipe_pager": "framer-motion drag='x' with elastic bounce and threshold triggers for past/future day navigation",
+    "micro_interactions": "scale-95 on active buttons, smooth progress bar width transition"
+  },
+  "accessibility": {
+    "data_testid_convention": "kebab-case, e.g., data-testid='nav-heute-button', data-testid='add-todo-input', data-testid='subject-card-math'",
+    "min_touch_target": "44px height/width for all mobile buttons",
+    "apca_contrast": "High contrast white text on dark card surfaces, black text on light mode surfaces",
+    "screen_reader": "Aria labels for icon-only action buttons (e.g., aria-label='Vorlesung als erledigt markieren')"
+  },
+  "media": {
+    "image_urls": [
+      {
+        "category": "hero_student_study",
+        "url": "https://images.pexels.com/photos/8197554/pexels-photo-8197554.jpeg",
+        "description": "Student focusing in university lecture hall"
+      },
+      {
+        "category": "library_learning",
+        "url": "https://images.pexels.com/photos/9158769/pexels-photo-9158769.jpeg",
+        "description": "Students studying together in library"
+      },
+      {
+        "category": "laptop_workspace",
+        "url": "https://images.pexels.com/photos/16420237/pexels-photo-16420237.jpeg",
+        "description": "Student with laptop and textbooks"
+      }
+    ]
+  },
+  "3d_libraries": {
+    "selected": "None required for clean Apple-Notes productivity aesthetic; focus on high performance framer-motion micro-interactions"
+  },
+  "instructions_to_main_agent": [
+    "Frontend uses JavaScript (.js / .jsx), NOT TypeScript (.tsx). Maintain .js extension for all React component files.",
+    "Implement light/dark mode seamlessly using class-based 'dark' mode on <html> or <body> element with smooth background transition.",
+    "Always include `data-testid` attributes on interactive elements (buttons, inputs, checkboxes, tabs, modals, items).",
+    "Ensure the floating bottom navigation bar remains accessible and responsive without blocking content at the bottom of the screen (use pb-28 on main containers).",
+    "Use German language UI text appropriate for OVGU Magdeburg students (e.g., 'Heute', 'Fächer', 'Vorlesungen', 'Übung', 'Nacharbeiten', 'Sammelstelle', 'Stundenplan', 'Einstellungen').",
+    "Enable local storage or FastAPI backend sync so all subjects, tasks, calendar overrides, quick links, and planner notes can be created, edited, and deleted."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "Never use generic centered layouts or plain Bootstrap columns; use rounded-2xl iOS-style cards and floating pills.",
+    "Do not use transparent backgrounds for floating menus or dropdowns — always use backdrop-blur with surface tint (bg-card/85 backdrop-blur-xl).",
+    "Avoid AI slop emoji-heavy icons. Use Lucide icons (lucide-react) for UI actions.",
+    "Maintain generous spacing inside containers (p-4 to p-6) to avoid text collision.",
+    "Every interactive element must have hover and active states (scale-95 or scale-[1.01])."
+  ]
+}
