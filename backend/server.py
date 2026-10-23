@@ -8,6 +8,7 @@ from starlette.middleware.cors import CORSMiddleware
 
 from database import client, db
 from routers import auth, events, planner, push, settings, subjects, todos
+from datetime import datetime
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s")
 logger = logging.getLogger("uniplaner")
@@ -15,18 +16,44 @@ logger = logging.getLogger("uniplaner")
 app = FastAPI(title="Uniplaner API")
 
 
-async def keep_alive():
+#async def keep_alive():
     # pings own public URL every 10 min so a free Render instance never spins down
+ #   url = os.environ.get("KEEP_ALIVE_URL", "").rstrip("/")
+ #   if not url:
+ #       return
+ #   async with httpx.AsyncClient(timeout=20) as http:
+ #       while True:
+ #           await asyncio.sleep(600)
+ #           try:
+ #               await http.get(f"{url}/api/health")
+ #           except Exception as exc:
+ #              logger.warning("keep-alive ping failed: %s", exc)
+
+
+
+
+
+
+
+async def keep_alive():
     url = os.environ.get("KEEP_ALIVE_URL", "").rstrip("/")
     if not url:
         return
+
+    START_HOUR = 10
+    END_HOUR = 18
+
     async with httpx.AsyncClient(timeout=20) as http:
         while True:
+            current_hour = datetime.now().hour
+
+            if START_HOUR <= current_hour < END_HOUR:
+                try:
+                    await http.get(f"{url}/api/health")
+                except Exception as exc:
+                    logger.warning("keep-alive ping failed: %s", exc)
+
             await asyncio.sleep(600)
-            try:
-                await http.get(f"{url}/api/health")
-            except Exception as exc:
-                logger.warning("keep-alive ping failed: %s", exc)
 
 
 @app.on_event("startup")
