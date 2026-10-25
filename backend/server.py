@@ -41,7 +41,7 @@ async def keep_alive():
         return
 
     START_HOUR = 13
-    END_HOUR = 18
+    END_HOUR = 14
 
     async with httpx.AsyncClient(timeout=20) as http:
         while True:
